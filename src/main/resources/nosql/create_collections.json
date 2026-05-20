@@ -1,0 +1,10 @@
+{
+  "create": [
+    {
+      "createCollection": "clientes"
+    },
+    {
+      "createCollection": "transacciones"
+    }
+  ]
+}

@@ -1,6 +1,6 @@
 # Implementación de Operaciones CRUD en Sistemas de Gestión de Bases de Datos
 
-El sistema de gestión de usuarios de una aplicación financiera requiere la implementación de operaciones CRUD (Crear, Leer, Actualizar, Eliminar) en bases de datos SQL y NoSQL. El objetivo es asegurar que los datos de los usuarios se almacenen, recuperen, actualicen y eliminen de manera eficiente y segura.
+Una empresa fintech necesita un sistema robusto para manejar datos de clientes y transacciones. El sistema debe soportar operaciones CRUD (Crear, Leer, Actualizar, Eliminar) en bases de datos SQL y NoSQL. Es crucial que el sistema maneje eficientemente la definición y manipulación de datos para asegurar la integridad y disponibilidad de la información.
 
 ## Informacion General
 
@@ -38,25 +38,25 @@ El sistema de gestión de usuarios de una aplicación financiera requiere la imp
 
 </details>
 
-### Fase 1: Definición del Modelo de Datos
+### Fase 1: Definición del Esquema de Datos
 
-**Objetivo:** Definir la estructura de datos necesaria para almacenar la información de los usuarios en bases de datos SQL y NoSQL.
+**Objetivo:** Definir el esquema de datos necesario para almacenar información de clientes y transacciones.
 
 **Tiempo estimado:** 1 hora
 
 **Instrucciones:**
 
-- Identifica los atributos necesarios para representar un usuario en el sistema.
-- Diseña el esquema de la base de datos SQL que incluya las tablas y relaciones necesarias.
-- Diseña la estructura de la base de datos NoSQL que incluya las colecciones y documentos necesarios.
+- Identifica las entidades necesarias para el sistema (ej. Cliente, Transacción).
+- Define los atributos de cada entidad.
+- Establece las relaciones entre entidades.
 
-**Entregable:** Documento que describe el esquema de la base de datos SQL y la estructura de la base de datos NoSQL.
+**Entregable:** Documento que describe el esquema de datos con entidades, atributos y relaciones.
 
 <details>
 <summary>Pistas de conocimiento</summary>
 
-- Considera la normalización de datos en la base de datos SQL.
-- Piensa en cómo representar las relaciones en la base de datos NoSQL.
+- Piensa en los datos que necesitas para representar un cliente y una transacción.
+- Considera cómo se relacionan las entidades entre sí.
 
 </details>
 
@@ -68,16 +68,17 @@ El sistema de gestión de usuarios de una aplicación financiera requiere la imp
 
 **Instrucciones:**
 
-- Crea las consultas SQL necesarias para realizar las operaciones CRUD.
-- Asegúrate de manejar los errores y validaciones necesarias para cada operación.
+- Crea las tablas necesarias en la base de datos SQL.
+- Implementa las operaciones CRUD para la entidad Cliente.
+- Implementa las operaciones CRUD para la entidad Transacción.
 
 **Entregable:** Código que implementa las operaciones CRUD en la base de datos SQL.
 
 <details>
 <summary>Pistas de conocimiento</summary>
 
-- Utiliza transacciones para asegurar la consistencia de los datos.
-- Considera la validación de datos antes de realizar las operaciones.
+- Recuerda manejar correctamente las relaciones entre tablas.
+- Asegúrate de que las operaciones CRUD sean eficientes y seguras.
 
 </details>
 
@@ -89,32 +90,32 @@ El sistema de gestión de usuarios de una aplicación financiera requiere la imp
 
 **Instrucciones:**
 
-- Crea las consultas necesarias para realizar las operaciones CRUD en la base de datos NoSQL.
-- Asegúrate de manejar los errores y validaciones necesarias para cada operación.
+- Crea las colecciones necesarias en la base de datos NoSQL.
+- Implementa las operaciones CRUD para la entidad Cliente.
+- Implementa las operaciones CRUD para la entidad Transacción.
 
 **Entregable:** Código que implementa las operaciones CRUD en la base de datos NoSQL.
 
 <details>
 <summary>Pistas de conocimiento</summary>
 
-- Utiliza índices para mejorar el rendimiento de las consultas.
-- Considera la consistencia de los datos al realizar las operaciones.
+- Recuerda que en NoSQL las relaciones son más flexibles.
+- Asegúrate de que las operaciones CRUD sean eficientes y seguras.
 
 </details>
 
 ## Dimensiones Evaluadas
 
-- **queEs**: ¿Qué es un esquema de base de datos y por qué es importante?
-- **paraQueSirve**: ¿Para qué sirven las operaciones CRUD en un sistema de gestión de bases de datos?
-- **comoSeUsa**: ¿Cómo se implementan las operaciones CRUD en bases de datos SQL y NoSQL?
-- **erroresComunes**: ¿Cuáles son los errores comunes al implementar operaciones CRUD y cómo se pueden evitar?
+- **queEs**: ¿Qué son las operaciones CRUD y por qué son importantes en un sistema de gestión de bases de datos?
+- **paraQueSirve**: ¿Para qué sirve definir un esquema de datos antes de implementar las operaciones CRUD?
+- **comoSeUsa**: ¿Cómo se usan las operaciones CRUD en la fase de implementación de la base de datos SQL?
+- **erroresComunes**: ¿Qué errores comunes se deben evitar al implementar las operaciones CRUD en bases de datos SQL y NoSQL?
 
 ## Criterios de Evaluacion
 
-- Definir correctamente el esquema de la base de datos SQL y la estructura de la base de datos NoSQL.
-- Implementar las operaciones CRUD en la base de datos SQL.
-- Implementar las operaciones CRUD en la base de datos NoSQL.
-- Manejar los errores y validaciones necesarias para cada operación CRUD.
+- Definición clara del esquema de datos con entidades, atributos y relaciones.
+- Implementación correcta de operaciones CRUD en base de datos SQL.
+- Implementación correcta de operaciones CRUD en base de datos NoSQL.
 
 ---
 

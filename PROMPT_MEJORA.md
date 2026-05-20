@@ -123,8 +123,7 @@ El participante que recibirá este proyecto los debe encontrar y resolver él mi
 
 INPUT
 Aquí está la cadena con los archivos:
-// === ARCHIVO: src/main/java/com/example/crud/model/User.java ===
-package com.example.crud.model;
+package com.fintech.data;
 
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
@@ -132,20 +131,14 @@ import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 
 @Entity
-public class User {
+public class Cliente {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
-    private String name;
+    private String nombre;
     private String email;
 
-    public User() {}
-
-    public User(String name, String email) {
-        this.name = name;
-        this.email = email;
-    }
-
+    // Getters and setters
     public Long getId() {
         return id;
     }
@@ -154,12 +147,12 @@ public class User {
         this.id = id;
     }
 
-    public String getName() {
-        return name;
+    public String getNombre() {
+        return nombre;
     }
 
-    public void setName(String name) {
-        this.name = name;
+    public void setNombre(String nombre) {
+        this.nombre = nombre;
     }
 
     public String getEmail() {
@@ -170,137 +163,256 @@ public class User {
         this.email = email;
     }
 }
-// === ARCHIVO: src/main/java/com/example/crud/repository/UserRepository.java ===
-package com.example.crud.repository;
+// === ARCHIVO: src/main/java/com/fintech/data/Transaccion.java ===
+package com.fintech.data;
 
-import com.example.crud.model.User;
-import org.springframework.data.jpa.repository.JpaRepository;
-import org.springframework.stereotype.Repository;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
 
-@Repository
-public interface UserRepository extends JpaRepository<User, Long> {}
-// === ARCHIVO: src/main/java/com/example/crud/service/UserService.java ===
-package com.example.crud.service;
+@Entity
+public class Transaccion {
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+    private Long clienteId;
+    private String descripcion;
+    private Double monto;
 
-import com.example.crud.model.User;
-import com.example.crud.repository.UserRepository;
-import org.springframework.beans.factory.annotation.Autowired;
+    // Getters and setters
+    public Long getId() {
+        return id;
+    }
+
+    public void setId(Long id) {
+        this.id = id;
+    }
+
+    public Long getClienteId() {
+        return clienteId;
+    }
+
+    public void setClienteId(Long clienteId) {
+        this.clienteId = clienteId;
+    }
+
+    public String getDescripcion() {
+        return descripcion;
+    }
+
+    public void setDescripcion(String descripcion) {
+        this.descripcion = descripcion;
+    }
+
+    public Double getMonto() {
+        return monto;
+    }
+
+    public void setMonto(Double monto) {
+        this.monto = monto;
+    }
+}
+// === ARCHIVO: src/main/java/com/fintech/service/ClienteService.java ===
+package com.fintech.service;
+
+import com.fintech.data.Cliente;
+import com.fintech.dto.ClienteDTO;
 import org.springframework.stereotype.Service;
-import org.springframework.transaction.annotation.Transactional;
-
 import java.util.List;
 import java.util.Optional;
 
 @Service
-public class UserService {
-    @Autowired
-    private UserRepository userRepository;
-
-    @Transactional
-    public User createUser(User user) {
-        return userRepository.save(user);
-    }
-
-    public List<User> getAllUsers() {
-        return userRepository.findAll();
-    }
-
-    public Optional<User> getUserById(Long id) {
-        return userRepository.findById(id);
-    }
-
-    @Transactional
-    public User updateUser(Long id, User userDetails) {
-        Optional<User> optionalUser = userRepository.findById(id);
-        if (optionalUser.isPresent()) {
-            User user = optionalUser.get();
-            user.setName(userDetails.getName());
-            user.setEmail(userDetails.getEmail());
-            return userRepository.save(user);
-        }
+public class ClienteService {
+    public List<Cliente> getAllClientes() {
+        // Implementar
         return null;
     }
 
-    @Transactional
-    public void deleteUser(Long id) {
-        userRepository.deleteById(id);
+    public Optional<Cliente> getClienteById(Long id) {
+        // Implementar
+        return Optional.empty();
+    }
+
+    public Cliente createCliente(ClienteDTO clienteDTO) {
+        // Implementar
+        return null;
+    }
+
+    public Cliente updateCliente(Long id, ClienteDTO clienteDTO) {
+        // Implementar
+        return null;
+    }
+
+    public void deleteCliente(Long id) {
+        // Implementar
     }
 }
-// === ARCHIVO: src/main/java/com/example/crud/controller/UserController.java ===
-package com.example.crud.controller;
+// === ARCHIVO: src/main/java/com/fintech/service/TransaccionService.java ===
+package com.fintech.service;
 
-import com.example.crud.model.User;
-import com.example.crud.service.UserService;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.*;
-
+import com.fintech.data.Transaccion;
+import com.fintech.dto.TransaccionDTO;
+import org.springframework.stereotype.Service;
 import java.util.List;
 import java.util.Optional;
 
-@RestController
-@RequestMapping("/api/users")
-public class UserController {
-    @Autowired
-    private UserService userService;
-
-    @PostMapping
-    public User createUser(@RequestBody User user) {
-        return userService.createUser(user);
+@Service
+public class TransaccionService {
+    public List<Transaccion> getAllTransacciones() {
+        // Implementar
+        return null;
     }
 
+    public Optional<Transaccion> getTransaccionById(Long id) {
+        // Implementar
+        return Optional.empty();
+    }
+
+    public Transaccion createTransaccion(TransaccionDTO transaccionDTO) {
+        // Implementar
+        return null;
+    }
+
+    public Transaccion updateTransaccion(Long id, TransaccionDTO transaccionDTO) {
+        // Implementar
+        return null;
+    }
+
+    public void deleteTransaccion(Long id) {
+        // Implementar
+    }
+}
+// === ARCHIVO: src/main/java/com/fintech/controller/ClienteController.java ===
+package com.fintech.controller;
+
+import com.fintech.dto.ClienteDTO;
+import com.fintech.service.ClienteService;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.*;
+import java.util.List;
+
+@RestController
+@RequestMapping("/clientes")
+public class ClienteController {
+    @Autowired
+    private ClienteService clienteService;
+
     @GetMapping
-    public List<User> getAllUsers() {
-        return userService.getAllUsers();
+    public List<ClienteDTO> getAllClientes() {
+        return clienteService.getAllClientes();
     }
 
     @GetMapping("/{id}")
-    public ResponseEntity<User> getUserById(@PathVariable Long id) {
-        Optional<User> user = userService.getUserById(id);
-        return user.map(ResponseEntity::ok).orElseGet(() -> ResponseEntity.notFound().build());
+    public ResponseEntity<ClienteDTO> getClienteById(@PathVariable Long id) {
+        return clienteService.getClienteById(id);
+    }
+
+    @PostMapping
+    public ClienteDTO createCliente(@RequestBody ClienteDTO clienteDTO) {
+        return clienteService.createCliente(clienteDTO);
     }
 
     @PutMapping("/{id}")
-    public ResponseEntity<User> updateUser(@PathVariable Long id, @RequestBody User userDetails) {
-        User updatedUser = userService.updateUser(id, userDetails);
-        if (updatedUser == null) {
-            return ResponseEntity.notFound().build();
-        }
-        return ResponseEntity.ok(updatedUser);
+    public ClienteDTO updateCliente(@PathVariable Long id, @RequestBody ClienteDTO clienteDTO) {
+        return clienteService.updateCliente(id, clienteDTO);
     }
 
     @DeleteMapping("/{id}")
-    public ResponseEntity<Void> deleteUser(@PathVariable Long id) {
-        userService.deleteUser(id);
-        return ResponseEntity.noContent().build();
+    public void deleteCliente(@PathVariable Long id) {
+        clienteService.deleteCliente(id);
     }
 }
-// === ARCHIVO: src/main/resources/db/sql-schema.sql ===
-CREATE TABLE users (
-    id BIGINT AUTO_INCREMENT PRIMARY KEY,
-    name VARCHAR(255) NOT NULL,
-    email VARCHAR(255) NOT NULL
-);
-// === ARCHIVO: src/main/java/com/example/crud/model/UserDto.java ===
-package com.example.crud.model;
+// === ARCHIVO: src/main/java/com/fintech/controller/TransaccionController.java ===
+package com.fintech.controller;
 
-public class UserDto {
-    private String name;
+import com.fintech.dto.TransaccionDTO;
+import com.fintech.service.TransaccionService;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.*;
+import java.util.List;
+
+@RestController
+@RequestMapping("/transacciones")
+public class TransaccionController {
+    @Autowired
+    private TransaccionService transaccionService;
+
+    @GetMapping
+    public List<TransaccionDTO> getAllTransacciones() {
+        return transaccionService.getAllTransacciones();
+    }
+
+    @GetMapping("/{id}")
+    public ResponseEntity<TransaccionDTO> getTransaccionById(@PathVariable Long id) {
+        return transaccionService.getTransaccionById(id);
+    }
+
+    @PostMapping
+    public TransaccionDTO createTransaccion(@RequestBody TransaccionDTO transaccionDTO) {
+        return transaccionService.createTransaccion(transaccionDTO);
+    }
+
+    @PutMapping("/{id}")
+    public TransaccionDTO updateTransaccion(@PathVariable Long id, @RequestBody TransaccionDTO transaccionDTO) {
+        return transaccionService.updateTransaccion(id, transaccionDTO);
+    }
+
+    @DeleteMapping("/{id}")
+    public void deleteTransaccion(@PathVariable Long id) {
+        transaccionService.deleteTransaccion(id);
+    }
+}
+// === ARCHIVO: src/main/resources/sql/create_tables.sql ===
+CREATE TABLE Cliente (
+    id BIGINT AUTO_INCREMENT PRIMARY KEY,
+    nombre VARCHAR(255),
+    email VARCHAR(255)
+);
+
+CREATE TABLE Transaccion (
+    id BIGINT AUTO_INCREMENT PRIMARY KEY,
+    cliente_id BIGINT,
+    descripcion VARCHAR(255),
+    monto DECIMAL(10, 2),
+    FOREIGN KEY (cliente_id) REFERENCES Cliente(id)
+);
+// === ARCHIVO: src/main/resources/nosql/create_collections.json ===
+{
+  "create": [
+    {
+      "createCollection": "clientes"
+    },
+    {
+      "createCollection": "transacciones"
+    }
+  ]
+}
+// === ARCHIVO: src/main/java/com/fintech/dto/ClienteDTO.java ===
+package com.fintech.dto;
+
+public class ClienteDTO {
+    private Long id;
+    private String nombre;
     private String email;
 
-    public UserDto() {}
-
-    public UserDto(String name, String email) {
-        this.name = name;
-        this.email = email;
+    // Getters and setters
+    public Long getId() {
+        return id;
     }
 
-    public String getName() {
-        return name;
+    public void setId(Long id) {
+        this.id = id;
     }
 
-    public void setName(String name) {
-        this.name = name;
+    public String getNombre() {
+        return nombre;
+    }
+
+    public void setNombre(String nombre) {
+        this.nombre = nombre;
     }
 
     public String getEmail() {
@@ -311,135 +423,55 @@ public class UserDto {
         this.email = email;
     }
 }
-// === ARCHIVO: src/main/java/com/example/crud/repository/nosql/UserNoSqlRepository.java ===
-package com.example.crud.repository.nosql;
+// === ARCHIVO: src/main/java/com/fintech/dto/TransaccionDTO.java ===
+package com.fintech.dto;
 
-import com.example.crud.model.User;
-import org.springframework.data.mongodb.repository.MongoRepository;
-import org.springframework.stereotype.Repository;
+public class TransaccionDTO {
+    private Long id;
+    private Long clienteId;
+    private String descripcion;
+    private Double monto;
 
-@Repository
-public interface UserNoSqlRepository extends MongoRepository<User, String> {}
-// === ARCHIVO: src/main/java/com/example/crud/service/nosql/UserServiceNoSql.java ===
-package com.example.crud.service.nosql;
-
-import com.example.crud.model.User;
-import com.example.crud.repository.nosql.UserNoSqlRepository;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.stereotype.Service;
-
-import java.util.List;
-import java.util.Optional;
-
-@Service
-public class UserServiceNoSql {
-    @Autowired
-    private UserNoSqlRepository userNoSqlRepository;
-
-    public User createUser(User user) {
-        return userNoSqlRepository.save(user);
+    // Getters and setters
+    public Long getId() {
+        return id;
     }
 
-    public List<User> getAllUsers() {
-        return userNoSqlRepository.findAll();
+    public void setId(Long id) {
+        this.id = id;
     }
 
-    public Optional<User> getUserById(String id) {
-        return userNoSqlRepository.findById(id);
+    public Long getClienteId() {
+        return clienteId;
     }
 
-    public User updateUser(String id, User userDetails) {
-        Optional<User> optionalUser = userNoSqlRepository.findById(id);
-        if (optionalUser.isPresent()) {
-            User user = optionalUser.get();
-            user.setName(userDetails.getName());
-            user.setEmail(userDetails.getEmail());
-            return userNoSqlRepository.save(user);
-        }
-        return null;
+    public void setClienteId(Long clienteId) {
+        this.clienteId = clienteId;
     }
 
-    public void deleteUser(String id) {
-        userNoSqlRepository.deleteById(id);
-    }
-}
-// === ARCHIVO: src/main/java/com/example/crud/controller/nosql/UserControllerNoSql.java ===
-package com.example.crud.controller.nosql;
-
-import com.example.crud.model.User;
-import com.example.crud.service.nosql.UserServiceNoSql;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.*;
-
-import java.util.List;
-import java.util.Optional;
-
-@RestController
-@RequestMapping("/api/nosql/users")
-public class UserControllerNoSql {
-    @Autowired
-    private UserServiceNoSql userServiceNoSql;
-
-    @PostMapping
-    public User createUser(@RequestBody User user) {
-        return userServiceNoSql.createUser(user);
+    public String getDescripcion() {
+        return descripcion;
     }
 
-    @GetMapping
-    public List<User> getAllUsers() {
-        return userServiceNoSql.getAllUsers();
+    public void setDescripcion(String descripcion) {
+        this.descripcion = descripcion;
     }
 
-    @GetMapping("/{id}")
-    public ResponseEntity<User> getUserById(@PathVariable String id) {
-        Optional<User> user = userServiceNoSql.getUserById(id);
-        return user.map(ResponseEntity::ok).orElseGet(() -> ResponseEntity.notFound().build());
+    public Double getMonto() {
+        return monto;
     }
 
-    @PutMapping("/{id}")
-    public ResponseEntity<User> updateUser(@PathVariable String id, @RequestBody User userDetails) {
-        User updatedUser = userServiceNoSql.updateUser(id, userDetails);
-        if (updatedUser == null) {
-            return ResponseEntity.notFound().build();
-        }
-        return ResponseEntity.ok(updatedUser);
-    }
-
-    @DeleteMapping("/{id}")
-    public ResponseEntity<Void> deleteUser(@PathVariable String id) {
-        userServiceNoSql.deleteUser(id);
-        return ResponseEntity.noContent().build();
-    }
-}
-// === ARCHIVO: src/main/resources/db/nosql-schema.json ===
-{
-  "users": {
-    "name": "string",
-    "email": "string"
-  }
-}
-// === ARCHIVO: src/main/java/com/example/crud/CrudApplication.java ===
-package com.example.crud;
-
-import org.springframework.boot.SpringApplication;
-import org.springframework.boot.autoconfigure.SpringBootApplication;
-
-@SpringBootApplication
-public class CrudApplication {
-    public static void main(String[] args) {
-        SpringApplication.run(CrudApplication.class, args);
+    public void setMonto(Double monto) {
+        this.monto = monto;
     }
 }
 // === ARCHIVO: pom.xml ===
 <project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
          xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
     <modelVersion>4.0.0</modelVersion>
-    <groupId>com.example</groupId>
-    <artifactId>crud</artifactId>
-    <version>0.0.1-SNAPSHOT</version>
-    <name>crud</name>
-    <description>Demo project for Spring Boot</description>
+    <groupId>com.fintech</groupId>
+    <artifactId>fintech-crud</artifactId>
+    <version>1.0-SNAPSHOT</version>
     <parent>
         <groupId>org.springframework.boot</groupId>
         <artifactId>spring-boot-starter-parent</artifactId>
@@ -456,11 +488,11 @@ public class CrudApplication {
         </dependency>
         <dependency>
             <groupId>org.springframework.boot</groupId>
-            <artifactId>spring-boot-starter-web</artifactId>
+            <artifactId>spring-boot-starter-data-mongodb</artifactId>
         </dependency>
         <dependency>
             <groupId>org.springframework.boot</groupId>
-            <artifactId>spring-boot-starter-data-mongodb</artifactId>
+            <artifactId>spring-boot-starter-web</artifactId>
         </dependency>
         <dependency>
             <groupId>org.springframework.boot</groupId>
@@ -468,13 +500,5 @@ public class CrudApplication {
             <scope>test</scope>
         </dependency>
     </dependencies>
-    <build>
-        <plugins>
-            <plugin>
-                <groupId>org.springframework.boot</groupId>
-                <artifactId>spring-boot-maven-plugin</artifactId>
-            </plugin>
-        </plugins>
-    </build>
 </project>
 ```
